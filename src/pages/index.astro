@@ -198,6 +198,38 @@ const skills = [
               </p>
             </div>
 
+<section class="htb-highlight" id="hackthebox">
+  <div class="htb-info">
+    <span class="section-kicker">// TREINAMENTO PRÁTICO</span>
+
+    <h2>
+      Conhecimento se constrói
+      <span>na prática.</span>
+    </h2>
+
+    <p>
+      Utilizo o Hack The Box para desenvolver habilidades técnicas
+      em Cibersegurança por meio de laboratórios e desafios práticos,
+      explorando vulnerabilidades e conceitos de segurança ofensiva.
+    </p>
+  </div>
+
+  <div class="htb-brand">
+    <span>HTB</span>
+    <small>HACK THE BOX</small>
+  </div>
+
+  <a
+    href="https://app.hackthebox.com/public/users/2671816"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="htb-link"
+  >
+    Meu perfil na HTB ↗
+  </a>
+</section>
+
+
 <div class="project-grid">
   {projects.map((project) => (
     <article class="project-card">
@@ -957,5 +989,102 @@ const skills = [
       order: 3;
       width: 100%;
     }
+
+
+    .htb-highlight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 42px;
+  margin: 50px 0;
+
+  background: #101610;
+  border: 1px solid rgba(159, 239, 0, 0.2);
+  border-radius: 16px;
+}
+
+.htb-info {
+  flex: 1;
+  max-width: 680px;
+}
+
+.htb-info h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.htb-info h2 span {
+  color: #9fef00;
+}
+
+.htb-info p {
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.htb-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  color: #9fef00;
+  opacity: 0.9;
+}
+
+.htb-brand span {
+  font-size: 5rem;
+  font-weight: 900;
+  letter-spacing: -6px;
+  line-height: 1;
+}
+
+.htb-brand small {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.htb-link {
+  position: absolute;
+  right: 42px;
+  bottom: 24px;
+
+  color: #9fef00;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.htb-link:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .htb-highlight {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px 65px;
+    gap: 25px;
+  }
+
+  .htb-brand {
+    align-self: center;
+  }
+
+  .htb-link {
+    right: 24px;
+    bottom: 22px;
+  }
+}
 }
 </style>

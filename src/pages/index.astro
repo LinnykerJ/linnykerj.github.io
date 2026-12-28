@@ -242,42 +242,6 @@ const skills = [
           </div>
         </section>
 
-
-          <section class="htb-section" id="hackthebox">
-  <div class="htb-content">
-    <span class="section-kicker">// HACK THE BOX</span>
-
-    <h2>
-      Aprendizado na prática<br />
-      <span>além da teoria.</span>
-    </h2>
-
-    <p>
-      Utilizo a plataforma Hack The Box para desenvolver habilidades
-      técnicas em Cibersegurança, explorando laboratórios, desafios
-      práticos e conceitos de segurança ofensiva.
-    </p>
-
-    <a
-      class="button button-primary"
-      href="https://app.hackthebox.com/public/users/2671816"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Acessar meu perfil ↗
-    </a>
-  </div>
-
-  <div class="htb-image">
-    <img
-      src="/images/htb-profile.png"
-      alt="Meu perfil no Hack The Box"
-      loading="lazy"
-    />
-  </div>
-</section>
-
-
         <section class="section-wrap skills-section" id="competencias">
           <div class="section-heading">
             <p class="eyebrow">// COMPETÊNCIAS</p>
@@ -993,45 +957,5 @@ const skills = [
       order: 3;
       width: 100%;
     }
-
-    .htb-section {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 50px;
-
-  width: min(1100px, calc(100% - 48px));
-  margin: 0 auto;
-  padding: 70px 0;
-
-  box-sizing: border-box;
-  border-bottom: 1px solid var(--border);
-}
-
-.htb-content {
-  min-width: 0;
-}
-
-.htb-image {
-  width: 100%;
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: #080b12;
-}
-
-.htb-image img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 768px) {
-  .htb-section {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 50px 0;
-  }}
 }
 </style>

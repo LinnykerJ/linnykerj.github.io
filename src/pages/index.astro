@@ -1,811 +1,227 @@
-
 ---
-const projetos = [
-  {
-    categoria: "Blue Team & Identity Security",
-    titulo: "Ataque e Defesa no Active Directory com Wazuh",
-    descricao:
-      "Simulação de ataques em ambiente Windows Server, incluindo SMB Brute Force, Kerberoasting e DCSync. Monitoramento e correlação de eventos com Sysmon e Wazuh, mapeamento MITRE ATT&CK e implementação de medidas defensivas com GPO e Protected Users.",
-    tags: ["Wazuh SIEM", "Active Directory", "Sysmon", "MITRE ATT&CK", "GPO"],
-    link: "https://github.com/LinnykerJ/AD-Attack-Detection-Lab",
-  },
-  {
-    categoria: "AppSec & Blue Team",
-    titulo: "Web Application Firewall — ModSecurity & OWASP",
-    descricao:
-      "Implementação de proxy reverso defensivo utilizando Nginx e ModSecurity v3 integrado ao OWASP Core Rule Set. Configuração de regras, auditoria de logs HTTP e identificação e mitigação de ataques como SQL Injection, XSS e LFI.",
-    tags: ["ModSecurity", "OWASP CRS", "Nginx", "Podman", "AppSec"],
-    link: "https://github.com/LinnykerJ/WAF-Web-Attack-Detection-Lab",
-  },
-  {
-    categoria: "Red Team & Engenharia Social",
-    titulo: "PoC: Reverse Shell via Engenharia Social",
-    descricao:
-      "Prova de conceito educacional desenvolvida em Python para demonstrar riscos associados à engenharia social e à execução de arquivos maliciosos. Exploração controlada de conexões reversas e análise de mecanismos de detecção e prevenção.",
-    tags: ["Python", "Kali Linux", "Netcat", "Engenharia Social", "PoC"],
-    link: "https://github.com/LinnykerJ/PoC-Reverse-Shell-via-WhatsApp",
-  },
-];
-
-const competencias = [
-  {
-    titulo: "Defensive Security",
-    itens: ["Wazuh SIEM", "Análise de Logs", "Monitoramento", "Resposta a Incidentes"],
-  },
-  {
-    titulo: "Infraestrutura & Redes",
-    itens: ["TCP/IP", "VLAN", "OSPF", "BGP", "VPN", "Firewall"],
-  },
-  {
-    titulo: "Segurança de Aplicações",
-    itens: ["ModSecurity", "OWASP CRS", "Nginx", "SQL Injection", "XSS"],
-  },
-  {
-    titulo: "Sistemas & Automação",
-    itens: ["Linux", "Windows Server", "Python", "Sysmon", "Git"],
-  },
-];
-
-const links = {
-  github: "https://github.com/LinnykerJ",
-  linkedin: "https://www.linkedin.com/",
-  linktree: "https://linktr.ee/joaolinnyker",
-};
+import "../styles/global.css";
 ---
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfólio profissional de João Linnyker. Projetos práticos em Cibersegurança, Blue Team, SIEM, Active Directory e segurança de aplicações."
-    />
-    <meta name="theme-color" content="#0b0f17" />
-    <title>João Linnyker | Cybersecurity Portfolio</title>
+    <title>João Linnyker | Cibersegurança &amp; Engenharia de Detecção</title>
   </head>
-
   <body>
-    <main class="container">
-      <!-- APRESENTAÇÃO -->
-      <header class="hero">
-        <div class="hero-top">
-          <span class="availability">
-            <span class="status-dot"></span>
-            Cibersegurança • Projetos práticos
-          </span>
-          <span class="location">São Paulo, Brasil</span>
+    <nav class="navbar">
+      <div class="nav-inner">
+        <a href="#" class="brand"><span>&gt;_</span> joao.linnyker</a>
+        <div class="nav-links">
+          <a href="#laboratorios">Laboratórios</a>
+          <a href="#arsenal">Arsenal Técnico</a>
+          <a href="#contato">Contato</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         </div>
+      </div>
+    </nav>
 
-        <div class="hero-content">
-          <span class="eyebrow">PORTFÓLIO PROFISSIONAL / 2026</span>
-
-          <h1>
-            João <span>Linnyker.</span>
-          </h1>
-
-          <p class="role">
-            Network & Defensive Security
-            <span> / </span>
-            Incident Response
-            <span> / </span>
-            SIEM
+    <main class="container">
+      <section class="hero">
+        <div>
+          <div class="status-pill">
+            <span class="pulse"></span> Open to Work • Cibersegurança
+          </div>
+          <h1>João Linnyker</h1>
+          <p class="role">Blue Team • Engenharia de Detecção &amp; AppSec</p>
+          <p class="hero-desc">
+            Construo ambientes isolados de ataque e defesa para simular ameaças
+            reais, estruturar telemetria em SIEM, mapear técnicas no MITRE
+            ATT&amp;CK e implementar camadas sólidas de hardening e mitigação.
           </p>
-
-          <p class="introduction">
-            Profissional de redes e infraestrutura com experiência em
-            monitoramento de ambientes críticos, análise de logs e tratamento
-            de incidentes. Atualmente direciono minha trajetória para
-            Cibersegurança, desenvolvendo laboratórios práticos de ataque,
-            detecção e defesa.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#projetos" class="button button-primary">
-              Explorar projetos <span>↗</span>
-            </a>
-
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="button button-secondary"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 .8a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.1c-3.1.68-3.76-1.32-3.76-1.32-.51-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.66 2.01 3.24 1.01.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.22 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.24-5.1 5.52.4.35.75 1.03.75 2.08v3.1c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/>
-              </svg>
-              GitHub
-            </a>
-
-            <a
-              href={links.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="button button-secondary"
-            >
+          <div class="cta-group">
+            <a href="#laboratorios" class="btn btn-primary">Explorar Labs</a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
               LinkedIn ↗
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              GitHub ↗
             </a>
           </div>
         </div>
 
-        <div class="hero-footer">
-          <span>01 — SOBRE MIM</span>
-          <span>NETWORKING → CYBERSECURITY</span>
-        </div>
-      </header>
-
-      <!-- SOBRE -->
-      <section class="section about" id="sobre">
-        <div class="section-heading">
-          <span class="section-number">01</span>
-          <h2>Sobre mim</h2>
-        </div>
-
-        <div class="about-content">
-          <p>
-            Minha trajetória profissional começou em
-            <strong>redes e infraestrutura</strong>, construindo experiência
-            com ambientes de alta disponibilidade, monitoramento e resolução
-            de incidentes.
-          </p>
-
-          <p>
-            Atualmente, trabalho com monitoramento de ambientes críticos,
-            triagem de alertas, análise de logs e tratamento de incidentes
-            utilizando ServiceNow.
-          </p>
-
-          <p>
-            Paralelamente, desenvolvo projetos próprios em Cibersegurança,
-            explorando técnicas de ataque, engenharia de detecção, SIEM e
-            mecanismos de proteção. Meu objetivo é unir a experiência em
-            infraestrutura à segurança defensiva.
-          </p>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="t-dot t-red"></span>
+            <span class="t-dot t-yellow"></span>
+            <span class="t-dot t-green"></span>
+            <span class="terminal-title">linnyker@soc-lab:~</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="prompt">$</span> <span class="cmd">cat analyst_profile.json</span></div>
+            <div>&#123;</div>
+            <div>&nbsp;&nbsp;<span class="key">"nome"</span>: <span class="str">"João Linnyker"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="key">"foco"</span>: [<span class="str">"SOC / SIEM"</span>, <span class="str">"Active Directory"</span>, <span class="str">"WAF"</span>],</div>
+            <div>&nbsp;&nbsp;<span class="key">"ciclo"</span>: <span class="str">"Ataque -&gt; Telemetria -&gt; Hardening"</span>,</div>
+            <div>&nbsp;&nbsp;<span class="key">"labs_publicados"</span>: 3,</div>
+            <div>&nbsp;&nbsp;<span class="key">"status"</span>: <span class="str">"Disponível para entrevistas"</span></div>
+            <div>&#125;</div>
+            <div style="margin-top: 0.6rem;"><span class="prompt">$</span> <span class="comment"># Filtre os laboratórios abaixo</span></div>
+          </div>
         </div>
       </section>
 
-      <!-- PROJETOS -->
-      <section class="section" id="projetos">
-        <div class="section-heading">
-          <span class="section-number">02</span>
-          <h2>Laboratórios & Projetos</h2>
-          <span class="section-count">{projetos.length} PROJETOS</span>
+      <section id="laboratorios" class="section">
+        <div class="section-top">
+          <div>
+            <span class="section-label">// Estudos de Caso &amp; Evidências</span>
+            <h2>Laboratórios Práticos</h2>
+          </div>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">Todos (3)</button>
+            <button class="filter-btn" data-filter="siem">SIEM &amp; AD</button>
+            <button class="filter-btn" data-filter="waf">AppSec / WAF</button>
+            <button class="filter-btn" data-filter="red">Red Team / PoC</button>
+          </div>
         </div>
 
-        <p class="section-description">
-          Projetos desenvolvidos em ambientes controlados, com foco em
-          segurança ofensiva, detecção de ameaças e defesa de infraestrutura.
-        </p>
-
-        <div class="projects-grid">
-          {projetos.map((projeto, index) => (
-            <article class="project-card">
-              <div class="project-top">
-                <span class="project-index">
-                  0{index + 1} / PROJECT
-                </span>
-                <span class="project-category">
-                  {projeto.categoria}
-                </span>
+        <div class="labs-grid">
+          <article class="lab-card" data-category="siem">
+            <div>
+              <div class="lab-header">
+                <span class="badge-type type-purple">Purple Team &amp; SIEM</span>
+                <span class="mitre-label">LAB-01</span>
               </div>
-
-              <h3>{projeto.titulo}</h3>
-
-              <p class="project-description">
-                {projeto.descricao}
+              <h3>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  Ataque e Defesa no Active Directory com Wazuh
+                </a>
+              </h3>
+              <p class="lab-desc">
+                Simulação de comprometimento de identidade corporativa (Brute Force SMB,
+                Kerberoasting e DCSync) com coleta via Sysmon e resposta via GPO.
               </p>
-
+              <div class="mitre-box">
+                <div class="mitre-row">
+                  <span class="mitre-label">MITRE ATT&amp;CK:</span>
+                  <span class="mitre-val">T1110, T1558.003, T1003.006</span>
+                </div>
+                <div class="mitre-row">
+                  <span class="mitre-label">Mitigação:</span>
+                  <span class="mitre-val">GPO Lockout, AES256 &amp; Protected Users</span>
+                </div>
+              </div>
               <div class="tags">
-                {projeto.tags.map((tag) => (
-                  <span>{tag}</span>
-                ))}
+                <span>Wazuh 5.0</span>
+                <span>Windows Server</span>
+                <span>Sysmon</span>
+                <span>Impacket</span>
+                <span>NetExec</span>
               </div>
-
-              <a
-                href={projeto.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="project-link"
-              >
-                Visualizar repositório
-                <span>↗</span>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card-link">
+                Ver Documentação &amp; Prints ↗
               </a>
-            </article>
-          ))}
-        </div>
-      </section>
+            </div>
+          </article>
 
-      <!-- COMPETÊNCIAS -->
-      <section class="section" id="competencias">
-        <div class="section-heading">
-          <span class="section-number">03</span>
-          <h2>Competências técnicas</h2>
-        </div>
-
-        <div class="skills-grid">
-          {competencias.map((grupo) => (
-            <article class="skill-card">
-              <h3>{grupo.titulo}</h3>
-
-              <div class="skill-list">
-                {grupo.itens.map((item) => (
-                  <span>{item}</span>
-                ))}
+          <article class="lab-card" data-category="waf">
+            <div>
+              <div class="lab-header">
+                <span class="badge-type type-blue">AppSec &amp; Blue Team</span>
+                <span class="mitre-label">LAB-02</span>
               </div>
-            </article>
-          ))}
+              <h3>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  Web Application Firewall (ModSecurity &amp; OWASP)
+                </a>
+              </h3>
+              <p class="lab-desc">
+                Proxy reverso defensivo conteinerizado com Nginx e ModSecurity v3,
+                aplicando regras OWASP CRS e regras autorais com auditoria de logs HTTP.
+              </p>
+              <div class="mitre-box">
+                <div class="mitre-row">
+                  <span class="mitre-label">Vetores Bloqueados:</span>
+                  <span class="mitre-val">SQLi, XSS, LFI / Traversal</span>
+                </div>
+                <div class="mitre-row">
+                  <span class="mitre-label">Defesa:</span>
+                  <span class="mitre-val">OWASP CRS + Custom SecRules (403)</span>
+                </div>
+              </div>
+              <div class="tags">
+                <span>ModSecurity v3</span>
+                <span>OWASP CRS</span>
+                <span>Nginx</span>
+                <span>Podman</span>
+                <span>AppSec</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card-link">
+                Ver Documentação &amp; Prints ↗
+              </a>
+            </div>
+          </article>
+
+          <article class="lab-card" data-category="red">
+            <div>
+              <div class="lab-header">
+                <span class="badge-type type-red">Red Team &amp; Engenharia Social</span>
+                <span class="mitre-label">LAB-03</span>
+              </div>
+              <h3>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+                  PoC: Reverse Shell via Engenharia Social
+                </a>
+              </h3>
+              <p class="lab-desc">
+                Prova de conceito educacional demonstrando empacotamento de payloads
+                em Python (zipapp) e análise de conexões reversas em ambiente controlado.
+              </p>
+              <div class="mitre-box">
+                <div class="mitre-row">
+                  <span class="mitre-label">Vetor Analisado:</span>
+                  <span class="mitre-val">Phishing / Execução de Artefato</span>
+                </div>
+                <div class="mitre-row">
+                  <span class="mitre-label">Foco:</span>
+                  <span class="mitre-val">Análise de Tráfego &amp; Conscientização</span>
+                </div>
+              </div>
+              <div class="tags">
+                <span>Python 3</span>
+                <span>zipapp</span>
+                <span>Kali Linux</span>
+                <span>Netcat</span>
+                <span>PoC</span>
+              </div>
+            </div>
+            <div class="card-footer">
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="card-link">
+                Ver Código &amp; Análise ↗
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
-      <!-- CONTATO -->
-      <section class="contact">
-        <span class="eyebrow">VAMOS CONVERSAR?</span>
-        <h2>Conectando experiência<br />em redes à segurança.</h2>
-        <p>
-          Aberto a oportunidades e conexões profissionais na área de
-          Cibersegurança.
-        </p>
-
-        <div class="contact-actions">
-          <a
-            href={links.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="button button-primary"
-          >
-            Meu LinkedIn ↗
-          </a>
-
-          <a
-            href={links.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="button button-secondary"
-          >
-            Meu GitHub ↗
-          </a>
-        </div>
-      </section>
-
-      <!-- RODAPÉ -->
-      <footer class="footer">
-        <div>
-          <strong>João Linnyker.</strong>
-          <span>Cybersecurity Portfolio</span>
+      <section id="arsenal" class="section">
+        <div class="section-top">
+          <div>
+            <span class="section-label">// Competências &amp; Ferramentas</span>
+            <h2>Arsenal Técnico</h2>
+          </div>
         </div>
 
-        <span>© {new Date().getFullYear()} • Desenvolvido com Astro</span>
-
-        <a
-          href={links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GITHUB ↗
-        </a>
-      </footer>
-    </main>
-  </body>
-</html>
-
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #0b0f17;
-    --surface: #111722;
-    --surface-hover: #161f2d;
-    --border: #202b3a;
-    --text: #edf2f7;
-    --muted: #8996a8;
-    --blue: #38bdf8;
-    --green: #34d399;
-  }
-
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 30px;
-  }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI",
-      sans-serif;
-    line-height: 1.7;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a {
-    color: inherit;
-  }
-
-  .container {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 65px 28px 35px;
-  }
-
-  /* HERO */
-
-  .hero {
-    min-height: 510px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-bottom: 25px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .hero-top,
-  .hero-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-  }
-
-  .availability {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 6px 12px;
-    border: 1px solid rgba(52, 211, 153, 0.22);
-    border-radius: 30px;
-    background: rgba(52, 211, 153, 0.06);
-    color: var(--green);
-    font-family: monospace;
-    font-size: 12px;
-  }
-
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    background: var(--green);
-    border-radius: 50%;
-    box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
-  }
-
-  .location,
-  .hero-footer {
-    color: var(--muted);
-    font-family: monospace;
-    font-size: 11px;
-  }
-
-  .hero-content {
-    padding: 65px 0;
-    animation: appear 0.7s ease both;
-  }
-
-  .eyebrow {
-    display: block;
-    color: var(--blue);
-    font-family: monospace;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 17px;
-  }
-
-  h1 {
-    font-size: clamp(3.2rem, 9vw, 5.4rem);
-    line-height: 1.1;
-    letter-spacing: -4px;
-    font-weight: 750;
-    margin-bottom: 15px;
-  }
-
-  h1 span {
-    color: var(--blue);
-  }
-
-  .role {
-    color: var(--blue);
-    font-family: monospace;
-    font-size: 14px;
-    margin-bottom: 25px;
-  }
-
-  .role span {
-    color: #465365;
-  }
-
-  .introduction {
-    max-width: 650px;
-    color: var(--muted);
-    font-size: 15px;
-    line-height: 1.9;
-    margin-bottom: 30px;
-  }
-
-  .hero-actions,
-  .contact-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    min-height: 43px;
-    padding: 9px 17px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 650;
-    text-decoration: none;
-    transition: 0.2s ease;
-  }
-
-  .button-primary {
-    background: var(--blue);
-    color: #07111a;
-  }
-
-  .button-primary:hover {
-    background: #7dd3fc;
-    transform: translateY(-2px);
-  }
-
-  .button-secondary {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text);
-  }
-
-  .button-secondary:hover {
-    background: var(--surface-hover);
-    border-color: var(--blue);
-    transform: translateY(-2px);
-  }
-
-  .button svg {
-    width: 17px;
-    height: 17px;
-    fill: currentColor;
-  }
-
-  /* SEÇÕES */
-
-  .section {
-    margin-top: 90px;
-  }
-
-  .section-heading {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-
-  .section-number {
-    color: var(--blue);
-    font-family: monospace;
-    font-size: 12px;
-  }
-
-  .section-heading h2 {
-    font-size: 22px;
-    letter-spacing: -0.6px;
-  }
-
-  .section-count {
-    margin-left: auto;
-    color: var(--muted);
-    font-family: monospace;
-    font-size: 10px;
-  }
-
-  /* SOBRE */
-
-  .about-content {
-    max-width: 730px;
-    padding-left: 27px;
-    border-left: 1px solid var(--border);
-  }
-
-  .about-content p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 17px;
-  }
-
-  .about-content strong {
-    color: var(--text);
-    font-weight: 600;
-  }
-
-  /* PROJETOS */
-
-  .section-description {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 25px;
-    max-width: 650px;
-  }
-
-  .projects-grid {
-    display: grid;
-    gap: 15px;
-  }
-
-  .project-card {
-    display: flex;
-    flex-direction: column;
-    padding: 23px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    transition: 0.25s ease;
-    animation: appear 0.5s ease both;
-  }
-
-  .project-card:hover {
-    background: var(--surface-hover);
-    border-color: #34475c;
-    transform: translateY(-3px);
-  }
-
-  .project-top {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-
-  .project-index {
-    color: #526176;
-    font-family: monospace;
-    font-size: 10px;
-  }
-
-  .project-category {
-    color: var(--blue);
-    font-family: monospace;
-    font-size: 11px;
-  }
-
-  .project-card h3 {
-    font-size: 19px;
-    letter-spacing: -0.4px;
-    margin-bottom: 10px;
-  }
-
-  .project-description {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.85;
-    margin-bottom: 19px;
-  }
-
-  .tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 20px;
-  }
-
-  .tags span {
-    padding: 4px 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    color: #aab6c6;
-    font-family: monospace;
-    font-size: 10px;
-  }
-
-  .project-link {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 14px;
-    border-top: 1px solid var(--border);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: 0.2s;
-  }
-
-  .project-link span {
-    color: var(--blue);
-    font-size: 16px;
-  }
-
-  .project-link:hover {
-    color: var(--blue);
-  }
-
-  /* COMPETÊNCIAS */
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px;
-  }
-
-  .skill-card {
-    padding: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-  }
-
-  .skill-card h3 {
-    font-size: 13px;
-    margin-bottom: 15px;
-  }
-
-  .skill-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-  }
-
-  .skill-list span {
-    padding: 4px 8px;
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: 5px;
-    color: var(--muted);
-    font-size: 11px;
-  }
-
-  /* CONTATO */
-
-  .contact {
-    margin-top: 100px;
-    padding: 35px;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background:
-      radial-gradient(
-        ellipse at top right,
-        rgba(56, 189, 248, 0.09),
-        transparent 60%
-      ),
-      var(--surface);
-  }
-
-  .contact h2 {
-    font-size: clamp(25px, 5vw, 35px);
-    line-height: 1.3;
-    letter-spacing: -1px;
-    margin-bottom: 14px;
-  }
-
-  .contact p {
-    max-width: 500px;
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 25px;
-  }
-
-  /* RODAPÉ */
-
-  .footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 55px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 11px;
-  }
-
-  .footer div {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .footer strong {
-    color: var(--text);
-    font-size: 13px;
-  }
-
-  .footer a {
-    color: var(--blue);
-    font-family: monospace;
-    font-size: 10px;
-    text-decoration: none;
-  }
-
-  /* ANIMAÇÃO */
-
-  @keyframes appear {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* RESPONSIVIDADE */
-
-  @media (max-width: 600px) {
-    .container {
-      padding: 35px 19px 25px;
-    }
-
-    .hero {
-      min-height: auto;
-    }
-
-    .hero-content {
-      padding: 65px 0 55px;
-    }
-
-    h1 {
-      letter-spacing: -2px;
-    }
-
-    .role {
-      line-height: 2;
-      font-size: 12px;
-    }
-
-    .location {
-      display: none;
-    }
-
-    .hero-footer {
-      font-size: 9px;
-    }
-
-    .section {
-      margin-top: 65px;
-    }
-
-    .section-heading h2 {
-      font-size: 19px;
-    }
-
-    .project-card {
-      padding: 18px;
-    }
-
-    .project-card h3 {
-      font-size: 17px;
-    }
-
-    .skills-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .contact {
-      margin-top: 70px;
-      padding: 24px;
-    }
-
-    .footer {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-</style>
+        <div class="stack-grid">
+          <div class="stack-box">
+            <h3>01. Detecção &amp; Monitoramento</h3>
+            <ul class="stack-list">
+              <li>▹ Wazuh SIEM / XDR &amp; Correlação de Alertas</li>
+              <li>▹ Microsoft Sysmon &amp; Windows Event Logs</li>
+              <li>▹ Mapeamento de Táticas MITRE ATT&amp;CK</li>
+              <li>▹ Triagem Forense &amp; Análise de IOCs</li>
+            </ul>
+          </div>
+
+          <div class="stack-box">
+            <h3>02. Infraestrutura &amp; Identidade</h3>

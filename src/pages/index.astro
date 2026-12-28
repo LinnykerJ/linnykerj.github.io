@@ -196,24 +196,34 @@ const skills = [
               </p>
             </div>
 
-            <div class="project-grid">
-              {projects.map((project) => (
-                <article class="project-card">
-                  <div class="project-card-top">
-                    <span class="project-number">{project.number}</span>
-                    <span class="project-category">{project.category}</span>
-                  </div>
-                  <h3>{project.title}</h3>
-                  <p class="project-description">{project.description}</p>
-                  <div class="tag-list">
-                    {project.tags.map((tag) => <span>{tag}</span>)}
-                  </div>
-                  <a class="project-link" href={project.url} target="_blank" rel="noopener noreferrer">
-                    Ver projeto no GitHub <span>↗</span>
-                  </a>
-                </article>
-              ))}
-            </div>
+<div class="project-grid">
+  {projects.map((project) => (
+    <article class="project-card">
+      <div class="project-card-top">
+        <span class="project-number">{project.number}</span>
+        <span class="project-category">{project.category}</span>
+      </div>
+
+      <h3>{project.title}</h3>
+      <p class="project-description">{project.description}</p>
+
+      {project.video && (
+        <video class="project-video" controls preload="metadata" playsinline>
+          <source src={project.video} type="video/mp4" />
+          Seu navegador não suporta vídeos.
+        </video>
+      )}
+
+      <div class="tag-list">
+        {project.tags.map((tag) => <span>{tag}</span>)}
+      </div>
+
+      <a class="project-link" href={project.url} target="_blank" rel="noopener noreferrer">
+        Ver projeto no GitHub <span>↗</span>
+      </a>
+    </article>
+  ))}
+</div>
             <p class="projects-note">
               Projetos desenvolvidos para fins educacionais, em ambientes
               próprios e controlados.
@@ -323,6 +333,16 @@ const skills = [
     font-weight: 800;
     letter-spacing: .13em;
   }
+
+.project-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #080b12;
+  display: block;
+  margin: 18px 0;
+}
 
   .brand-mark {
     display: grid;

@@ -1,122 +1,9 @@
----
-const labs = [
-  {
-    area: "Purple Team & SIEM",
-    nome: "Ataque e Defesa no Active Directory",
-    resumo:
-      "Simulação de invasão em ambiente Windows Server com telemetria Sysmon/Wazuh, mapeamento MITRE ATT&CK e bloqueio via políticas de grupo.",
-    ferramentas: ["Wazuh", "Active Directory", "Sysmon", "MITRE ATT&CK"],
-    url: "https://github.com",
-  },
-  {
-    area: "AppSec & Blue Team",
-    nome: "Web Application Firewall (WAF)",
-    resumo:
-      "Proxy reverso defensivo com Nginx e ModSecurity integrado às regras OWASP, auditoria de logs HTTP e filtros customizados contra ataques web.",
-    ferramentas: ["ModSecurity", "OWASP CRS", "Nginx", "Podman"],
-    url: "https://github.com/LinnykerJ/WAF-Web-Attack-Detection-Lab",
-  },
-  {
-    area: "Red Team & Conscientização",
-    nome: "PoC: Reverse Shell via Engenharia Social",
-    resumo:
-      "Estudo prático sobre vetores de entrega de payloads empacotados em Python e análise de conexões reversas para fortalecer defesas.",
-    ferramentas: ["Python", "Kali Linux", "Netcat", "Segurança Defensiva"],
-    url: "https://github.com",
-  },
-];
-
-const skills = [
-  "SIEM & Monitoramento (Wazuh)",
-  "Segurança Active Directory",
-  "WAF & Proteção Web (OWASP)",
-  "Análise de Logs & Incidentes",
-  "Linux, Redes & Contêineres",
-  "Hardening & Políticas de Grupo",
-];
----
-
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>João Linnyker | Cibersegurança</title>
-    <link rel="preconnect" href="https://googleapis.com" />
-    <link rel="preconnect" href="https://gstatic.com" crossorigin />
-    <link
-      href="https://googleapis.com"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <main class="wrap">
-      <header class="topo">
-        <span class="status">● Disponível para oportunidades em Segurança</span>
-        <h1>João Linnyker</h1>
-        <p class="cargo">Cibersegurança • Blue Team &amp; Engenharia de Detecção</p>
-        <p class="sobre">
-          Construo laboratórios práticos de ataque e defesa para testar vetores
-          reais, estruturar regras de detecção e aplicar hardening em redes,
-          identidades e aplicações web.
-        </p>
-        <div class="botoes">
-          <a href="#labs" class="btn-principal">Explorar Laboratórios</a>
-          <a
-            href="https://github.com/LinnykerJ"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-secundario"
-          >
-            GitHub (@LinnykerJ) ↗
-          </a>
-        </div>
-      </header>
-
-      <section id="labs" class="bloco">
-        <h2>Laboratórios Práticos</h2>
-        <div class="lista-cards">
-          {
-            labs.map((item) => (
-              <article class="card">
-                <div class="card-cabecalho">
-                  <span class="area">{item.area}</span>
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">
-                    Código ↗
-                  </a>
-                </div>
-                <h3>
-                  <a href={item.url} target="_blank" rel="noopener noreferrer">
-                    {item.nome}
-                  </a>
-                </h3>
-                <p>{item.resumo}</p>
-                <div class="tags">
-                  {item.ferramentas.map((tag) => (
-                    <span>{tag}</span>
-                  ))}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <section class="bloco">
-        <h2>Competências Técnicas</h2>
-        <div class="skills">
-          {skills.map((s) => <span>{s}</span>)}
-        </div>
-      </section>
-
-      <footer class="rodape">
-        <p>João Linnyker • Portfólio de Cibersegurança</p>
-        <a href="https://github.com/LinnykerJ" target="_blank" rel="noopener noreferrer">
-          github.com/LinnykerJ
-        </a>
-      </footer>
-    </main>
-
     <style>
       :root {
         --bg: #13161d;
@@ -138,7 +25,7 @@ const skills = [
       body {
         background: var(--bg);
         color: var(--texto);
-        font-family: "Inter", system-ui, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         line-height: 1.6;
       }
 
@@ -154,8 +41,8 @@ const skills = [
 
       .status {
         display: inline-block;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.78rem;
+        font-family: monospace;
+        font-size: 0.82rem;
         color: var(--verde);
         background: rgba(52, 211, 153, 0.1);
         border: 1px solid rgba(52, 211, 153, 0.25);
@@ -165,15 +52,15 @@ const skills = [
       }
 
       h1 {
-        font-size: clamp(2.1rem, 5vw, 2.8rem);
+        font-size: 2.5rem;
         letter-spacing: -0.03em;
         margin-bottom: 0.4rem;
       }
 
       .cargo {
-        font-family: "JetBrains Mono", monospace;
+        font-family: monospace;
         color: var(--destaque);
-        font-size: 0.95rem;
+        font-size: 1rem;
         margin-bottom: 1.1rem;
       }
 
@@ -190,7 +77,7 @@ const skills = [
       }
 
       .botoes a {
-        padding: 0.6rem 1.2rem;
+        padding: 0.65rem 1.25rem;
         border-radius: 8px;
         font-size: 0.9rem;
         font-weight: 500;
@@ -249,7 +136,7 @@ const skills = [
       }
 
       .area {
-        font-family: "JetBrains Mono", monospace;
+        font-family: monospace;
         color: var(--destaque);
         text-transform: uppercase;
       }
@@ -264,7 +151,7 @@ const skills = [
       }
 
       h3 {
-        font-size: 1.12rem;
+        font-size: 1.15rem;
         margin-bottom: 0.5rem;
       }
 
@@ -279,7 +166,7 @@ const skills = [
 
       .card p {
         color: var(--suave);
-        font-size: 0.93rem;
+        font-size: 0.94rem;
         margin-bottom: 1.1rem;
       }
 
@@ -290,8 +177,8 @@ const skills = [
       }
 
       .tags span {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 0.74rem;
+        font-family: monospace;
+        font-size: 0.78rem;
         color: var(--suave);
         background: var(--bg);
         border: 1px solid var(--borda);
@@ -329,5 +216,156 @@ const skills = [
         text-decoration: none;
       }
     </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topo">
+        <span class="status">● Disponível para oportunidades em Segurança</span>
+        <h1>João Linnyker</h1>
+        <p class="cargo">Cibersegurança • Blue Team &amp; Engenharia de Detecção</p>
+        <p class="sobre">
+          Construo laboratórios práticos de ataque e defesa para testar vetores
+          reais, estruturar regras de detecção e aplicar hardening em redes,
+          identidades e aplicações web.
+        </p>
+        <div class="botoes">
+          <a href="#labs" class="btn-principal">Explorar Laboratórios</a>
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secundario"
+          >
+            GitHub (@LinnykerJ) ↗
+          </a>
+        </div>
+      </header>
+
+      <section id="labs" class="bloco">
+        <h2>Laboratórios Práticos</h2>
+        <div class="lista-cards">
+          <article class="card">
+            <div class="card-cabecalho">
+              <span class="area">Purple Team &amp; SIEM</span>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Código ↗
+              </a>
+            </div>
+            <h3>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ataque e Defesa no Active Directory
+              </a>
+            </h3>
+            <p>
+              Simulação de invasão em ambiente Windows Server com telemetria
+              Sysmon/Wazuh, mapeamento MITRE ATT&amp;CK e bloqueio via políticas
+              de grupo.
+            </p>
+            <div class="tags">
+              <span>Wazuh</span>
+              <span>Active Directory</span>
+              <span>Sysmon</span>
+              <span>MITRE ATT&amp;CK</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-cabecalho">
+              <span class="area">AppSec &amp; Blue Team</span>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Código ↗
+              </a>
+            </div>
+            <h3>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Web Application Firewall (WAF)
+              </a>
+            </h3>
+            <p>
+              Proxy reverso defensivo com Nginx e ModSecurity integrado às
+              regras OWASP, auditoria de logs HTTP e filtros customizados contra
+              ataques web.
+            </p>
+            <div class="tags">
+              <span>ModSecurity</span>
+              <span>OWASP CRS</span>
+              <span>Nginx</span>
+              <span>Podman</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-cabecalho">
+              <span class="area">Red Team &amp; Conscientização</span>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Código ↗
+              </a>
+            </div>
+            <h3>
+              <a
+                href="https://github.com"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                PoC: Reverse Shell via Engenharia Social
+              </a>
+            </h3>
+            <p>
+              Estudo prático sobre vetores de entrega de payloads empacotados em
+              Python e análise de conexões reversas para fortalecer defesas.
+            </p>
+            <div class="tags">
+              <span>Python</span>
+              <span>Kali Linux</span>
+              <span>Netcat</span>
+              <span>Segurança Defensiva</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bloco">
+        <h2>Competências Técnicas</h2>
+        <div class="skills">
+          <span>SIEM &amp; Monitoramento (Wazuh)</span>
+          <span>Segurança Active Directory</span>
+          <span>WAF &amp; Proteção Web (OWASP)</span>
+          <span>Análise de Logs &amp; Incidentes</span>
+          <span>Linux, Redes &amp; Contêineres</span>
+          <span>Hardening &amp; Políticas de Grupo</span>
+        </div>
+      </section>
+
+      <footer class="rodape">
+        <p>João Linnyker • Portfólio de Cibersegurança</p>
+        <a
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          https://github.com
+        </a>
+      </footer>
+    </main>
   </body>
 </html>

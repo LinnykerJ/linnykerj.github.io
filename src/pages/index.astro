@@ -1,1 +1,333 @@
+---
+const labs = [
+  {
+    area: "Purple Team & SIEM",
+    nome: "Ataque e Defesa no Active Directory",
+    resumo:
+      "Simulação de invasão em ambiente Windows Server com telemetria Sysmon/Wazuh, mapeamento MITRE ATT&CK e bloqueio via políticas de grupo.",
+    ferramentas: ["Wazuh", "Active Directory", "Sysmon", "MITRE ATT&CK"],
+    url: "https://github.com",
+  },
+  {
+    area: "AppSec & Blue Team",
+    nome: "Web Application Firewall (WAF)",
+    resumo:
+      "Proxy reverso defensivo com Nginx e ModSecurity integrado às regras OWASP, auditoria de logs HTTP e filtros customizados contra ataques web.",
+    ferramentas: ["ModSecurity", "OWASP CRS", "Nginx", "Podman"],
+    url: "https://github.com/LinnykerJ/WAF-Web-Attack-Detection-Lab",
+  },
+  {
+    area: "Red Team & Conscientização",
+    nome: "PoC: Reverse Shell via Engenharia Social",
+    resumo:
+      "Estudo prático sobre vetores de entrega de payloads empacotados em Python e análise de conexões reversas para fortalecer defesas.",
+    ferramentas: ["Python", "Kali Linux", "Netcat", "Segurança Defensiva"],
+    url: "https://github.com",
+  },
+];
 
+const skills = [
+  "SIEM & Monitoramento (Wazuh)",
+  "Segurança Active Directory",
+  "WAF & Proteção Web (OWASP)",
+  "Análise de Logs & Incidentes",
+  "Linux, Redes & Contêineres",
+  "Hardening & Políticas de Grupo",
+];
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>João Linnyker | Cibersegurança</title>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="topo">
+        <span class="status">● Disponível para oportunidades em Segurança</span>
+        <h1>João Linnyker</h1>
+        <p class="cargo">Cibersegurança • Blue Team &amp; Engenharia de Detecção</p>
+        <p class="sobre">
+          Construo laboratórios práticos de ataque e defesa para testar vetores
+          reais, estruturar regras de detecção e aplicar hardening em redes,
+          identidades e aplicações web.
+        </p>
+        <div class="botoes">
+          <a href="#labs" class="btn-principal">Explorar Laboratórios</a>
+          <a
+            href="https://github.com/LinnykerJ"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secundario"
+          >
+            GitHub (@LinnykerJ) ↗
+          </a>
+        </div>
+      </header>
+
+      <section id="labs" class="bloco">
+        <h2>Laboratórios Práticos</h2>
+        <div class="lista-cards">
+          {
+            labs.map((item) => (
+              <article class="card">
+                <div class="card-cabecalho">
+                  <span class="area">{item.area}</span>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    Código ↗
+                  </a>
+                </div>
+                <h3>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    {item.nome}
+                  </a>
+                </h3>
+                <p>{item.resumo}</p>
+                <div class="tags">
+                  {item.ferramentas.map((tag) => (
+                    <span>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="bloco">
+        <h2>Competências Técnicas</h2>
+        <div class="skills">
+          {skills.map((s) => <span>{s}</span>)}
+        </div>
+      </section>
+
+      <footer class="rodape">
+        <p>João Linnyker • Portfólio de Cibersegurança</p>
+        <a href="https://github.com/LinnykerJ" target="_blank" rel="noopener noreferrer">
+          github.com/LinnykerJ
+        </a>
+      </footer>
+    </main>
+
+    <style>
+      :root {
+        --bg: #13161d;
+        --card: #1a1e27;
+        --card-hover: #212632;
+        --borda: #2a303d;
+        --texto: #eef1f6;
+        --suave: #9ca3af;
+        --destaque: #38bdf8;
+        --verde: #34d399;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--texto);
+        font-family: "Inter", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+
+      .wrap {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem 3rem;
+      }
+
+      .topo {
+        margin-bottom: 4rem;
+      }
+
+      .status {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--verde);
+        background: rgba(52, 211, 153, 0.1);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+        padding: 0.3rem 0.75rem;
+        border-radius: 999px;
+        margin-bottom: 1.2rem;
+      }
+
+      h1 {
+        font-size: clamp(2.1rem, 5vw, 2.8rem);
+        letter-spacing: -0.03em;
+        margin-bottom: 0.4rem;
+      }
+
+      .cargo {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--destaque);
+        font-size: 0.95rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .sobre {
+        color: var(--suave);
+        max-width: 620px;
+        margin-bottom: 1.8rem;
+      }
+
+      .botoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+      }
+
+      .botoes a {
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+
+      .btn-principal {
+        background: var(--destaque);
+        color: #0d1117;
+        font-weight: 600;
+      }
+
+      .btn-secundario {
+        background: var(--card);
+        color: var(--texto);
+        border: 1px solid var(--borda);
+      }
+
+      .btn-secundario:hover {
+        background: var(--card-hover);
+      }
+
+      .bloco {
+        margin-bottom: 3.5rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .lista-cards {
+        display: grid;
+        gap: 1.15rem;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        border-radius: 12px;
+        padding: 1.4rem;
+        transition: 0.2s;
+      }
+
+      .card:hover {
+        background: var(--card-hover);
+        border-color: #3b4354;
+      }
+
+      .card-cabecalho {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.8rem;
+        margin-bottom: 0.6rem;
+      }
+
+      .area {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--destaque);
+        text-transform: uppercase;
+      }
+
+      .card-cabecalho a {
+        color: var(--suave);
+        text-decoration: none;
+      }
+
+      .card-cabecalho a:hover {
+        color: var(--destaque);
+      }
+
+      h3 {
+        font-size: 1.12rem;
+        margin-bottom: 0.5rem;
+      }
+
+      h3 a {
+        color: var(--texto);
+        text-decoration: none;
+      }
+
+      h3 a:hover {
+        color: var(--destaque);
+      }
+
+      .card p {
+        color: var(--suave);
+        font-size: 0.93rem;
+        margin-bottom: 1.1rem;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+
+      .tags span {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.74rem;
+        color: var(--suave);
+        background: var(--bg);
+        border: 1px solid var(--borda);
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+      }
+
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+      }
+
+      .skills span {
+        background: var(--card);
+        border: 1px solid var(--borda);
+        font-size: 0.88rem;
+        padding: 0.4rem 0.85rem;
+        border-radius: 8px;
+      }
+
+      .rodape {
+        border-top: 1px solid var(--borda);
+        padding-top: 1.75rem;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.85rem;
+        color: var(--suave);
+      }
+
+      .rodape a {
+        color: var(--destaque);
+        text-decoration: none;
+      }
+    </style>
+  </body>
+</html>
